@@ -19,11 +19,13 @@ class UserController {
 			admin: Yup.boolean().required(),
 		});
 		try {
-			schema.validateSync(request.body, { abortEarly: false, strict: true });
+			schema.validateSync(request.body, { abortEarly: false });
 		} catch (err) {
 			return response.status(400).json({ error: err.errors });
 		}
 		const { name, cpf, email, password, admin } = request.body;
+
+		const { filename } = request.file;
 
 		const existUser = await User.findOne({
 			where: {
@@ -56,6 +58,7 @@ class UserController {
 			name,
 			cpf,
 			email,
+			path: filename,
 			password_hash,
 			admin,
 		});
@@ -65,6 +68,7 @@ class UserController {
 			name: user.name,
 			cpf: user.cpf,
 			email: user.email,
+			path: user.path,
 			admin: user.admin,
 		});
 	}
@@ -82,7 +86,6 @@ class UserController {
 	async show(request, response) {
 		try {
 			const { name } = await request.query;
-			console.log(name);
 
 			const whereClause = name ? { name: { [Op.iLike]: `%${name}%` } } : {};
 
@@ -116,7 +119,7 @@ class UserController {
 				name: Yup.string(),
 				cpf: Yup.string().matches(
 					/^\d{3}\.\d{3}\.\d{3}-\d{2}$|^\d{11}$/,
-					'Informe um CPF válido no formato com ou sem pontos/traço',
+					'Informe um CPF válido sem pontos/traço',
 				),
 				email: Yup.string().email(),
 				password: Yup.string().min(6),
@@ -125,7 +128,6 @@ class UserController {
 			schema.validateSync(request.body, { abortEarly: false });
 
 			const user = await User.findByPk(id);
-			console.log(user);
 			if (!user) {
 				return response.status(404).json({ message: 'User not found.' });
 			}
@@ -179,7 +181,6 @@ class UserController {
 				const errorMessages = err.inner.map((error) => error.message);
 				return response.status(400).json({ erros: errorMessages });
 			}
-			console.error(err);
 			return response.status(500).json({ message: 'Internal server error.' });
 		}
 	}

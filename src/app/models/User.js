@@ -11,6 +11,13 @@ class User extends Model {
 				},
 				cpf: Sequelize.STRING,
 				name: Sequelize.STRING,
+				path: Sequelize.STRING,
+				url: {
+					type: Sequelize.VIRTUAL,
+					get() {
+						return `http://localhost:3001/user-file/${this.path}`;
+					},
+				},
 				email: Sequelize.STRING,
 				password_hash: Sequelize.STRING,
 				admin: Sequelize.BOOLEAN,
