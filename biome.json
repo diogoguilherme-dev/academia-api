@@ -17,7 +17,8 @@
 		"rules": {
 			"preset": "recommended",
 			"complexity": {
-				"useOptionalChain": "off"
+				"useOptionalChain": "off",
+				"noThisInStatic": "off"
 			}
 		}
 	},
