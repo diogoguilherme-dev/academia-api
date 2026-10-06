@@ -88,7 +88,6 @@ class EnrollmentController {
 
 			return response.status(200).json(enrollment);
 		} catch (err) {
-			console.log(err);
 			return response.status(400).json({ message: err.message });
 		}
 	}
