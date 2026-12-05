@@ -1,46 +1,54 @@
-# 🏋️‍♂️ Academia API
+# Forge Gym — API
 
-API RESTful para gerenciamento de academias, desenvolvida como parte dos meus estudos focados em desenvolvimento backend fullstack.
+API REST desenvolvida em Node.js e Express para o **Forge Gym**, plataforma de gestão de academias em produção. A aplicação gerencia autenticação, usuários, planos, matrículas, ocupação em tempo real e horários especiais com persistência em PostgreSQL via Sequelize.
 
-## 🚀 Tecnologias Utilizadas
+## 🔗 Demonstração ao Vivo
+- **Aplicação (Front-end):** 
+- **E-mail de teste:** `teste@forgegym.com`
+- **Senha de teste:** `teste@1234`
 
-* **Node.js**
-* **Express**
-* **Biome**
-* **PNPM**
+## ✨ Principais Funcionalidades
+- **Autenticação e Usuários:** fluxo de login, atualização de dados cadastrais e fallback automático de avatar de perfil.
+- **Planos e Matrículas:** CRUD de planos, criação de matrículas com cálculo de vigência (`duration_days`) e validação de datas com `date-fns`, além de upgrade e downgrade de planos.
+- **Operação da Academia:** acompanhamento de ocupação em tempo real (`gym_status`), cadastro de horários especiais (`special_hours`) com validação via `Yup` e fornecimento de métricas de crescimento para o dashboard.
+- **Gestão em Lote:** suporte a busca de alunos, remoção individual e exclusão em massa de usuários/matrículas.
 
-## 📌 Funcionalidades Principais
+## 🧱 Stack Tecnológica
+- **Runtime & Framework:** Node.js, Express
+- **Banco de Dados & ORM:** PostgreSQL, Sequelize
+- **Validação & Datas:** Yup, date-fns
+- **Qualidade & Infraestrutura:** Biome, Docker
 
-- [x] Inicialização e configuração do servidor HTTP
-- [ ] Modelagem e migrações do banco de dados (Em desenvolvimento)
-- [ ] Autenticação de usuários
-- [ ] Gestão de treinos e matrículas
+## ⚙️ Como Rodar Localmente
 
-## 💻 Como Rodar o Projeto
+1. **Clone o repositório:**
+   ```bash
+   git clone [https://github.com/diogoguilherme-dev/academia-api.git](https://github.com/diogoguilherme-dev/academia-api.git)
+   cd academia-api
+   ```
 
-### Pré-requisitos
-* Node.js (versão LTS recomendada)
-* PNPM instalado globalmente
+2. **Instale as dependências:**
+   ```bash
+   npm install
+   ```
 
-### Passo a Passo
-1. *Clone o repositório:*
-```bash
-    git clone https://github.com/diogoguilherme-dev/academia-api.git
-```
+3. **Configure as variáveis de ambiente:**
+   Crie um arquivo `.env` na raiz do projeto a partir do `.env.example`:
+   ```bash
+   cp .env.example .env
+   ```
 
-2. *Acesse a pasta do projeto:*
-```bash
-    cd academia-api
-```
+4. **Suba o banco de dados com Docker:**
+   ```bash
+   docker compose up -d
+   ```
 
-3. *Instale as dependências:*
-```bash
-    pnpm install
-```
+5. **Execute as migrations e inicie o servidor:**
+   ```bash
+   npx sequelize-cli db:migrate
+   npm run dev
+   ```
 
-4. *Inicie o servidor de desenvolvimento:*
-```bash
-    pnpm run dev
-```
-
-## 🚀 **Desenvolvido por Diogo Guilherme.**
+## 📝 Convenções do Projeto
+- Padronização de código e lint configurados com **Biome**.
+- Histórico de commits seguindo **Conventional Commits** (`feat:`, `fix:`, `chore:`, `docs:`).
