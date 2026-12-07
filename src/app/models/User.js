@@ -15,7 +15,7 @@ class User extends Model {
         url: {
           type: Sequelize.VIRTUAL,
           get() {
-            return `http://localhost:3001/user-file/${this.path}`;
+            return `${process.env.APP_URL}/user-file/${this.path}`;
           },
         },
         email: Sequelize.STRING,
