@@ -3,9 +3,9 @@
 API REST desenvolvida em Node.js e Express para o **Forge Gym**, plataforma de gestão de academias em produção. A aplicação gerencia autenticação, usuários, planos, matrículas, ocupação em tempo real e horários especiais com persistência em PostgreSQL via Sequelize.
 
 ## 🔗 Demonstração ao Vivo
-- **Aplicação (Front-end):** 
-- **E-mail de teste:** `teste@forgegym.com`
-- **Senha de teste:** `teste@1234`
+- **Aplicação (Front-end):** [Adicionar o link da aplicação em produção]
+- **E-mail de teste:** `demo@forgegym.com`
+- **Senha de teste:** `Demo@1234`
 
 ## ✨ Principais Funcionalidades
 - **Autenticação e Usuários:** fluxo de login, atualização de dados cadastrais e fallback automático de avatar de perfil.
@@ -29,7 +29,7 @@ API REST desenvolvida em Node.js e Express para o **Forge Gym**, plataforma de g
 
 2. **Instale as dependências:**
    ```bash
-   npm install
+   pnpm install
    ```
 
 3. **Configure as variáveis de ambiente:**
@@ -45,8 +45,8 @@ API REST desenvolvida em Node.js e Express para o **Forge Gym**, plataforma de g
 
 5. **Execute as migrations e inicie o servidor:**
    ```bash
-   npx sequelize-cli db:migrate
-   npm run dev
+   pnpm dlx sequelize-cli db:migrate
+   pnpm dev
    ```
 
 ## 📝 Convenções do Projeto
