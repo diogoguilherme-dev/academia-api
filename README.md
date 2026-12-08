@@ -24,7 +24,7 @@ API REST desenvolvida em Node.js e Express para o **Forge Gym**, plataforma de g
 
 1. **Clone o repositório:**
    ```bash
-   git clone [https://github.com/diogoguilherme-dev/academia-api.git](https://github.com/diogoguilherme-dev/academia-api.git)
+   git clone https://github.com/diogoguilherme-dev/academia-api.git
    cd academia-api
    ```
 
