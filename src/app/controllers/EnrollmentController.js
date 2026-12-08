@@ -74,6 +74,7 @@ class EnrollmentController {
           {
             model: User,
             as: "user",
+            where: { admin: false },
             attributes: ["id", "name", "email", "cpf"],
           },
           { model: Plan, as: "plan", attributes: ["id", "name", "value"] },
