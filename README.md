@@ -3,7 +3,8 @@
 API REST desenvolvida em Node.js e Express para o **Forge Gym**, plataforma de gestão de academias em produção. A aplicação gerencia autenticação, usuários, planos, matrículas, ocupação em tempo real e horários especiais com persistência em PostgreSQL via Sequelize.
 
 ## 🔗 Demonstração ao Vivo
-- **Aplicação (Front-end):** [Adicionar o link da aplicação em produção]
+- **API em Produção:** https://forge-gym-api-wprn.onrender.com
+- **Interface Web (Demo):** https://academia-interface.vercel.app
 - **E-mail de teste:** `demo@forgegym.com`
 - **Senha de teste:** `Demo@1234`
 
