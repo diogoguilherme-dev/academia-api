@@ -21,50 +21,57 @@ class EnrollmentController {
 
     const { user_id, plan_id } = request.body;
 
-    const user = await User.findByPk(user_id);
-    if (!user) {
-      return response.status(400).json({ message: "User not found." });
-    }
+    try {
+      const user = await User.findByPk(user_id);
+      if (!user) {
+        return response.status(400).json({ message: "User not found." });
+      }
 
-    const plan = await Plan.findByPk(plan_id);
-    if (!plan) {
-      return response.status(400).json({ message: "Plan not found." });
-    }
+      const plan = await Plan.findByPk(plan_id);
+      if (!plan) {
+        return response.status(400).json({ message: "Plan not found." });
+      }
 
-    const existEnrollment = await Enrollment.findOne({
-      where: {
-        user_id,
-        end_date: {
-          [Op.gt]: new Date(),
+      const existEnrollment = await Enrollment.findOne({
+        where: {
+          user_id,
+          end_date: {
+            [Op.gt]: new Date(),
+          },
         },
-      },
-    });
+      });
 
-    if (existEnrollment) {
+      if (existEnrollment) {
+        return response
+          .status(400)
+          .json({ message: "This user already has an active enrollment." });
+      }
+
+      const startDate = new Date();
+      const endDate = addDays(startDate, plan.duration_days);
+
+      const enrollment = await Enrollment.create({
+        id: v4(),
+        user_id,
+        plan_id,
+        start_date: startDate,
+        end_date: endDate,
+      });
+
+      return response.status(201).json({
+        id: enrollment.id,
+        user_id: enrollment.user_id,
+        plan_id: enrollment.plan_id,
+        registration_number: enrollment.registration_number,
+        start_date: startDate,
+        end_date: endDate,
+      });
+    } catch (err) {
+      console.error("Erro ao criar matrícula:", err);
       return response
-        .status(400)
-        .json({ message: "This user already has an active enrollment." });
+        .status(500)
+        .json({ message: err.message || "Internal server error." });
     }
-
-    const startDate = new Date();
-    const endDate = addDays(startDate, plan.duration_days);
-
-    const enrollment = await Enrollment.create({
-      id: v4(),
-      user_id: user_id,
-      plan_id: plan_id,
-      start_date: startDate,
-      end_date: endDate,
-    });
-
-    return response.status(201).json({
-      id: enrollment.id,
-      user_id: enrollment.user_id,
-      plan_id: enrollment.plan_id,
-      registration_number: enrollment.registration_number,
-      start_date: startDate,
-      end_date: endDate,
-    });
   }
 
   async index(_request, response) {

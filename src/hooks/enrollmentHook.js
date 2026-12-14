@@ -1,8 +1,13 @@
 export default async function enrollmentHook(enrollment) {
-	const currentYear = new Date().getFullYear();
+  const currentYear = new Date().getFullYear();
+  const baseNumber = Number(`${currentYear}001`);
 
-	const totalEnrollments = await enrollment.constructor.count();
-	const sequencial = String(totalEnrollments + 1).padStart(3, '0');
+  const lastEnrollment = await enrollment.constructor.findOne({
+    order: [["registration_number", "DESC"]],
+  });
 
-	enrollment.registration_number = `${currentYear}${sequencial}`;
+  const lastNumber = Number(lastEnrollment?.registration_number || 0);
+
+  enrollment.registration_number =
+    lastNumber >= baseNumber ? lastNumber + 1 : baseNumber;
 }
